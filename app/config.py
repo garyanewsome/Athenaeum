@@ -12,3 +12,7 @@ VAULT_REPO_PATH = os.environ.get("VAULT_REPO_PATH", "./vault-repo")
 # rest of the vault has checkboxes in song/project notes that are working
 # notes, not things to chase (found by surveying the real vault).
 TASKS_SCAN_FOLDER = os.environ.get("TASKS_SCAN_FOLDER", "00 System/Daily Notes")
+
+# The commit the index is up to date with. Written only after a sync succeeds,
+# so a run that fails partway is redone next time instead of forgotten.
+SYNC_STATE_PATH = os.environ.get("SYNC_STATE_PATH", os.path.join(os.path.dirname(os.path.abspath(CHROMA_DIR)), "last_synced_commit"))
