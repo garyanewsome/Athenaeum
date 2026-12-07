@@ -22,3 +22,14 @@ def query(embedding: list[float], top_k: int = 5) -> list[dict]:
     ):
         matches.append({"text": document, "source": metadata.get("source"), "distance": distance})
     return matches
+
+
+def all_embeddings() -> tuple[list[str], list[list[float]]]:
+    """Every chunk's note path and embedding."""
+    result = _collection.get(include=["embeddings", "metadatas"])
+    sources, embeddings = [], []
+    for metadata, embedding in zip(result["metadatas"], result["embeddings"]):
+        if metadata and metadata.get("source"):
+            sources.append(metadata["source"])
+            embeddings.append(embedding)
+    return sources, embeddings
