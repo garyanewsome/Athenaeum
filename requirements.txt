@@ -1,5 +1,5 @@
 fastapi
 uvicorn[standard]
-chromadb
+chromadb>=1.5.9
 httpx
 numpy
