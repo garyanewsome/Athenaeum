@@ -1,3 +1,5 @@
+# No Ingress on purpose: the API has no login and serves note text, so it is
+# reachable only from inside the cluster.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -23,6 +25,20 @@ spec:
           value: /data/chroma_data
         - name: VAULT_REPO_PATH
           value: /data/vault-repo
+        - name: OLLAMA_HOST
+          value: http://100.110.64.46:11434
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          failureThreshold: 5
         volumeMounts:
         - name: athenaeum-data
           mountPath: /data
@@ -41,20 +57,3 @@ spec:
   ports:
   - port: 8000
     targetPort: 8000
----
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: athenaeum-api
-spec:
-  rules:
-  - host: athenaeum.home.local
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: athenaeum-api
-            port:
-              number: 8000

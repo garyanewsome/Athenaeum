@@ -45,6 +45,8 @@ spec:
             env:
             - name: GIT_SSH_COMMAND
               value: "ssh -i /root/.ssh/id_ed25519 -o StrictHostKeyChecking=accept-new"
+            - name: OLLAMA_HOST
+              value: "http://100.110.64.46:11434"
             - name: VAULT_REPO_PATH
               value: "/data/vault-repo"
             - name: CHROMA_DIR
