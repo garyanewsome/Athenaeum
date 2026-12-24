@@ -41,7 +41,7 @@ Needs Python 3.12 — 3.14 currently fails to build a chromadb dependency (no wh
 ## Deployment
 
 Runs in K3s:
-- `k8s/athenaeum-api.yaml` — Deployment + Service + Ingress (`athenaeum.home.local`)
+- `k8s/athenaeum-api.yaml` — Deployment + Service, in-cluster only (no Ingress: the API has no login)
 - `k8s/athenaeum-pv.yaml` — PersistentVolume/Claim, shared between the API and the sync CronJob
 - `k8s/vault-sync-cronjob.yaml` — the hourly sync job
 

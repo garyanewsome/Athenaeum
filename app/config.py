@@ -1,6 +1,6 @@
 import os
 
-OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "http://192.168.1.157:11434")
+OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "http://100.110.64.46:11434")
 EMBED_MODEL = os.environ.get("EMBED_MODEL", "nomic-embed-text")
 CHROMA_DIR = os.environ.get("CHROMA_DIR", "./chroma_data")
 COLLECTION_NAME = os.environ.get("COLLECTION_NAME", "vault")
